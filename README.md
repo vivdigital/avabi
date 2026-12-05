@@ -17,3 +17,10 @@ Open [http://localhost:8080](http://localhost:8080).
 npm run build
 npm run preview
 ```
+
+## Environment
+
+Copy `.env.example` to `.env` if you need to set local variables. None are required to run the QR generator.
+
+`GROK_AUTH_CLIENT_SECRET` is only used for Grok live-preview / federated sign-in. Leave it empty or unset to disable that sign-in. The app does not ship a fallback secret.
+

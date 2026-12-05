@@ -16,7 +16,8 @@
  * React route here paints the full app shell in the popup. The opener lives in
  * `client.ts` (`signIn` → `openSignInPopup`).
  */
-import { auth, SESSION_TOKEN_COOKIE } from "./server";
+import { auth, authConfigured, SESSION_TOKEN_COOKIE } from "./server";
+import { PREVIEW_SIGN_IN_DISABLED_MESSAGE } from "./preview";
 
 /** Message shape the popup posts to the opener (must match `client.ts`). */
 type PopupMessage = {
@@ -48,6 +49,13 @@ export async function handleAuthPopupRequest(request: Request): Promise<Response
         // Never cache a page that embeds a session token.
         "cache-control": "no-store",
       },
+    });
+  }
+
+  if (!authConfigured) {
+    return new Response(PREVIEW_SIGN_IN_DISABLED_MESSAGE, {
+      status: 503,
+      headers: { "content-type": "text/plain; charset=utf-8" },
     });
   }
 
