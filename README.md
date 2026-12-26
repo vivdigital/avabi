@@ -1,4 +1,4 @@
-# Avabi
+# Avabi QR Code Generator
 
 A QR code generator. Type a URL or any text and the code updates immediately. Adjust colors, module and corner shapes, error correction, and an optional center logo, then download a PNG.
 
